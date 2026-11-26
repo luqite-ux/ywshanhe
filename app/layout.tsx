@@ -65,6 +65,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer dict={dict} />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        <script
+          async
+          src={`https://admin.globle-trade.com/api/public/analytics.js?tenantId=${encodeURIComponent(process.env.NEXT_PUBLIC_TENANT_ID || "c54aa019-56a6-407d-b77d-9237d26bfb3b")}`}
+        />
       </body>
     </html>
   )
